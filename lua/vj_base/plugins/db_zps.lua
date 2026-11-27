@@ -483,6 +483,7 @@ end
 
 local ENT = FindMetaTable("Entity")
 local dmgCheck = bit_bor(DMG_ALWAYSGIB, DMG_ENERGYBEAM, DMG_BLAST, DMG_VEHICLE, DMG_CRUSH, DMG_DISSOLVE, DMG_SLOWBURN, DMG_PHYSGUN, DMG_PLASMA, DMG_SONIC)
+local dmgBypass = bit_bor(DMG_FALL, DMG_DROWN, DMG_POISON, DMG_RADIATION)
 local npcList = {["npc_kleiner"] = true, ["npc_mossman"] = true, ["npc_alyx"] = true, ["npc_eli"] = true, ["npc_breen"] = true, ["npc_magnusson"] = true, ["npc_gman"] = true, ["npc_barney"] = true, ["npc_fisherman"] = true, ["npc_monk"] = true, ["npc_citizen"] = true, ["npc_combine_s"] = true, ["npc_metropolice"] = true, ["npc_stalker"] = true, ["npc_sniper"] = true}
 
 VJ_ZPS_NODEPOS = {}
@@ -563,13 +564,21 @@ if SERVER then
         end
     end)
     hook.Add("EntityTakeDamage", "VJ_ZPS_VictimInfection", function(victim, dmginfo)
-        if GetConVar("VJ_ZPS_Infection"):GetInt() == 0 then return end
+        if GetConVar("VJ_ZPS_Infection"):GetInt() == 0 or !dmginfo:GetAttacker().VJ_ZPS_Zombie then return end
         local curTime = CurTime()
         local inflictor = dmginfo:GetInflictor()
         local attacker = dmginfo:GetAttacker()
+        local getDmg = dmginfo:GetDamage()
         if math_random(1, (attacker.VJ_ZPS_Carrier && GetConVar("VJ_ZPS_InfectionChance"):GetInt() / 2.5) or GetConVar("VJ_ZPS_InfectionChance"):GetInt()) == 1 && victim:LookupBone("ValveBiped.Bip01_Pelvis") && !victim.ZPS_InfectedVictim then
-            if victim:Alive() && victim:Health() - dmginfo:GetDamage() && attacker.VJ_ZPS_Zombie then
-                if (victim:IsPlayer() && victim:Armor() <= 0 && GetConVar("sbox_godmode"):GetInt() == 0) or victim:IsNPC() or victim:IsNextBot() then
+            if victim:Alive() && victim:Health() - getDmg && attacker.VJ_ZPS_Zombie then
+                local plyOldArmor = GetConVar("player_old_armor"):GetBool()
+                local flRatio = 0.2
+                local flBonus = plyOldArmor && 0.5 or 1.0
+                local flArmor = (getDmg - (getDmg * flRatio)) * flBonus
+                if !plyOldArmor && flArmor < 1.0 then
+                    flArmor = 1.0
+                end
+                if (victim:IsPlayer() && (victim:Armor() <= 0 or flArmor > victim:Armor() or (victim:Armor() > 0 && bit_band(dmginfo:GetDamageType(), dmgBypass) != 0)) && GetConVar("sbox_godmode"):GetInt() == 0) or victim:IsNPC() or victim:IsNextBot() then
                     if victim.ZPS_InfectedVictim then return end
                     if victim.VJ_ZPS_Survivor then victim.ZPS_NextCoughT = curTime + math_rand(5,30) end
                     victim.ZPS_InfectedVictim = true
