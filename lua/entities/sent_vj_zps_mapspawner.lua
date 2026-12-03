@@ -288,8 +288,8 @@ function ENT:Think()
                         local enemy = v.EnemyData.Target
                         self:CheckEnemyDistance(v)
                         if IsValid(enemy) && !VJ.HasValue(self.tbl_NPCsWithEnemies, v) then
-                                table_insert(self.tbl_NPCsWithEnemies, v)
-                            elseif !IsValid(enemy) then
+                            table_insert(self.tbl_NPCsWithEnemies, v)
+                        elseif !IsValid(enemy) then
                             if VJ.HasValue(self.tbl_NPCsWithEnemies, v) then
                                 table_remove(self.tbl_NPCsWithEnemies, i)
                             end

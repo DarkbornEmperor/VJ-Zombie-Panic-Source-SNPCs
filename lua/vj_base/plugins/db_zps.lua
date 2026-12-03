@@ -402,7 +402,7 @@ VJ.AddConVar("VJ_ZPS_MapSpawner_DelayMax", 3, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIF
 
 if CLIENT then
     hook.Add("PopulateToolMenu", "VJ_ADDTOMENU_ZPS", function()
-        spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "ZPS - General", "ZPS - General", "", "", function(panel)
+        spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "ZPS - Main", "ZPS - Main", "", "", function(panel)
             panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_ZPS_ZombieOverlay 1\nVJ_ZPS_BloodDecals 1"})
             panel:Help("Client-Side Options:")
             panel:CheckBox("Enable Screen Overlay When Controlling Zombies?", "VJ_ZPS_ZombieOverlay")
