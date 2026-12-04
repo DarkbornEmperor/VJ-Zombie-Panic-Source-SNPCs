@@ -18,7 +18,7 @@ VJ.AddCategoryInfo("Zombie Panic! Source", {Icon = "zps/icons/zps.png"})
 
 local spawnCategory = "Zombie Panic! Source"
 
--- Survivors --
+-- Survivors
 VJ.AddNPC("Eugene", "npc_vj_zps_eugene", spawnCategory)
 VJ.AddNPC("Marcus", "npc_vj_zps_marcus", spawnCategory)
 VJ.AddNPC("Jessica", "npc_vj_zps_jessica", spawnCategory)
@@ -28,12 +28,12 @@ VJ.AddNPC("Vanessa", "npc_vj_zps_vanessa", spawnCategory)
 VJ.AddNPC("Pedro", "npc_vj_zps_pedro", spawnCategory)
 VJ.AddNPC("Larry", "npc_vj_zps_larry", spawnCategory) -- Unreleased character currently
 
--- Spawners & Random --
+-- Spawners & Random
 VJ.AddNPC("Survivor (Random)", "sent_vj_zps_sur", spawnCategory)
 VJ.AddNPC("Survivor Spawner (Random)", "sent_vj_zps_sur_sp", spawnCategory)
 VJ.AddNPC("Survivor Spawner (Single)", "sent_vj_zps_sur_sinsp", spawnCategory)
 
--- Zombies --
+-- Zombies
 VJ.AddNPC("Carrier Zombie", "npc_vj_zps_zcarrier", spawnCategory)
 VJ.AddNPC("Eugene (Zombie)", "npc_vj_zps_zeugene", spawnCategory)
 VJ.AddNPC("Marcus (Zombie)", "npc_vj_zps_zmarcus", spawnCategory)
@@ -50,7 +50,7 @@ VJ.AddNPC("Zombie Spawner (Random) ", "sent_vj_zps_zom_sp", spawnCategory)
 VJ.AddNPC("Zombie Spawner (Single)", "sent_vj_zps_zom_sinsp", spawnCategory)
 VJ.AddNPC("Zombie Map Spawner", "sent_vj_zps_mapspawner", spawnCategory)
 
--- Weapons --
+-- Weapons
 VJ.AddNPCWeapon("VJ_ZPS_AK-47", "weapon_vj_zps_ak47", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_MP5", "weapon_vj_zps_mp5", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_M4", "weapon_vj_zps_m4", spawnCategory)
@@ -67,7 +67,7 @@ VJ.AddNPCWeapon("VJ_ZPS_IED", "weapon_vj_zps_ied", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_Snowball", "weapon_vj_zps_snowball", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_Tennis_Ball", "weapon_vj_zps_tennisball", spawnCategory)
 
--- Melee Weapons --
+-- Melee Weapons
 VJ.AddNPCWeapon("VJ_ZPS_Baguette", "weapon_vj_zps_baguette", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_Bat_Aluminum", "weapon_vj_zps_bat_alum", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_Sledgehammer", "weapon_vj_zps_sledgehammer", spawnCategory)
@@ -94,10 +94,10 @@ VJ.AddNPCWeapon("VJ_ZPS_Cleaver", "weapon_vj_zps_cleaver", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_Crowbar", "weapon_vj_zps_crowbar", spawnCategory)
 VJ.AddNPCWeapon("VJ_ZPS_Fists", "weapon_vj_zps_fists", spawnCategory)
 
--- Decals --
+-- Decals
 game.AddDecal("VJ_ZPS_Snow", "decals/vj_zps/decal_snowball_splat")
 
--- Particles --
+-- Particles
 VJ.AddParticle("particles/vj_zps_blood_impact.pcf", {
     "vj_zps_blood_explode_01",
     "vj_zps_blood_gib_trail",
@@ -117,7 +117,7 @@ VJ.AddParticle("particles/vj_zps_weaponparticles.pcf", {
     "vj_zps_muzzle"
 })
 
--- Weapon Sounds --
+-- Weapon Sounds
 sound.Add({
     name = "VJ.ZPS_AK47.Single",
     channel = CHAN_WEAPON,
@@ -231,7 +231,7 @@ sound.Add({
     sound = "^darkborn/zps/weapons/explosives/ied/ied_explode.wav"
 })
 
--- Precache Models --
+-- Precache Models
 /*util.PrecacheModel("models/darkborn/zps/survivors/eugene.mdl")
 util.PrecacheModel("models/darkborn/zps/survivors/jessica.mdl")
 util.PrecacheModel("models/darkborn/zps/survivors/lea.mdl")
@@ -358,7 +358,7 @@ util.PrecacheModel("models/darkborn/zps/gibs/gib_meatclump_tiny03.mdl")
 util.PrecacheModel("models/darkborn/zps/gibs/gib_pelvis.mdl")
 util.PrecacheModel("models/darkborn/zps/gibs/gib_ribs.mdl")
 
--- ConVars --
+-- ConVars
 VJ.AddClientConVar("VJ_ZPS_BloodDecals", 1, "Create Blood Decals On Bonemerged Zombies")
 VJ.AddClientConVar("VJ_ZPS_ZombieOverlay", 1, "Screen Overlay When Controlling Zombies")
 VJ.AddConVar("VJ_ZPS_Infection", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
@@ -384,7 +384,7 @@ VJ.AddConVar("VJ_ZPS_InfectionChance", 10, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_ZPS_InfectionTime1", 30, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_ZPS_InfectionTime2", 60, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 
--- Map Spawner ConVars --
+-- Map Spawner ConVars
 VJ.AddClientConVar("VJ_ZPS_MapSpawner_Music", 1, "Music For Map Spawner")
 VJ.AddClientConVar("VJ_ZPS_MapSpawner_Ambient", 1, "Ambience For Map Spawner")
 VJ.AddClientConVar("VJ_ZPS_MapSpawner_MusicVolume", 50, "Adjust Music Volume For Map Spawner")
