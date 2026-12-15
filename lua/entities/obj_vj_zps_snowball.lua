@@ -41,6 +41,6 @@ end
 local defAngle = Angle()
 --
 function ENT:OnDestroy(data, phys)
-    ParticleEffect("vj_zps_impact_snowball", data.HitPos, defAngle, nil)
+    ParticleEffect("vj_zps_impact_snowball", (IsValid(data) && data.HitPos) or self:GetPos(), defAngle, nil)
     //VJ.EmitSound(self, {"darkborn/zps/weapons/physics/snowball/impact01.wav", "darkborn/zps/weapons/physics/snowball/impact02.wav", "darkborn/zps/weapons/physics/snowball/impact03.wav"}, 75, 100)
 end

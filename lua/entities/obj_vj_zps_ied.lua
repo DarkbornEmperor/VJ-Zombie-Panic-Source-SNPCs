@@ -38,6 +38,7 @@ ENT.IED_Armed = false
 ENT.IED_Detonate = false
 ENT.IED_NextBlinkT = 0
 
+local CurTime = CurTime
 local math_rand = math.Rand
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Init()
@@ -53,10 +54,11 @@ function ENT:InitPhys()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:OnThink()
+    local curTime = CurTime()
     local owner = self:GetOwner()
     if !IsValid(owner) && self.IED_Armed then self:Detonate() return end
     if !self.IED_Armed then return end
-    if self.IED_Armed && CurTime() > self.IED_NextBlinkT then
+    if self.IED_Armed && curTime > self.IED_NextBlinkT then
         local mySkin = self:GetSkin()
         if mySkin == 0 then
             self:SetSkin(1)
@@ -67,14 +69,14 @@ function ENT:OnThink()
         timer.Simple(0.2, function() if IsValid(self) then self:SetSkin(1) end end)
         timer.Simple(0.4, function() if IsValid(self) then self:SetSkin(0) end end)*/ -- Old code
         VJ.CreateSound(self, "darkborn/zps/weapons/explosives/ied/ied_beep_armed.wav", 75, 100)
-        self.IED_NextBlinkT = CurTime() + 1
+        self.IED_NextBlinkT = curTime + 1
     end
     if IsValid(owner) then
         local myPos = self:GetPos()
         local ownerDist = myPos:Distance(owner:GetPos())
         if IsValid(owner) && ownerDist <= 500 && self:Visible(owner) && !self.IED_Detonate then
             for _, v in ipairs(ents.FindInSphere(myPos, 150)) do
-                if IsValid(v) && IsValid(owner) && (v != owner.VJ_Controller:GetPlayer() && v != owner.VJ_Controller:GetBullseye()) && ((v:IsNPC() && v:GetClass() != owner:GetClass() && (owner:IsPlayer() or (owner:IsNPC() && owner:Disposition(v) != D_LI && !v:IsFlagSet(FL_NOTARGET)))) or (v:IsPlayer() && v:Alive() && owner:Disposition(v) != D_LI && (owner:IsPlayer() or (!VJ_CVAR_IGNOREPLAYERS && !v:IsFlagSet(FL_NOTARGET))))) then
+                if IsValid(v) && IsValid(owner) && !v.IsVJBaseBullseye && ((v:IsNPC() && v:GetClass() != owner:GetClass() && (owner:IsPlayer() or (owner:IsNPC() && owner:Disposition(v) != D_LI && !v:IsFlagSet(FL_NOTARGET)))) or (v:IsPlayer() && v:Alive() && owner:Disposition(v) != D_LI && (owner:IsPlayer() or (!VJ_CVAR_IGNOREPLAYERS && !v:IsFlagSet(FL_NOTARGET))))) then
                     if self.IED_Detonate then return end
                     self.IED_Detonate = true
                     self:Detonate()
