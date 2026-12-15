@@ -269,28 +269,26 @@ end
 function ENT:OnThink()
     local curTime = CurTime()
     local controlled = self.VJ_Controlled
-    local ply = self.VJ_Controller:GetPlayer()
-    if GetConVar("VJ_ZPS_Jump"):GetInt() == 1 then
-        if controlled && ply:KeyDown(IN_JUMP) && self:GetNavType() != NAV_JUMP then
-            if self:OnGround() && curTime > self.ZPS_NextJumpT then
-                local maxDist = 220
-                local maxDepth = 20
-                local targetPos = self:GetPos() + Vector(math_rand(-maxDist, maxDist), math_rand(-maxDist, maxDist), maxDepth)
-                self:Jump(targetPos)
-                /*if ply:KeyDown(IN_FORWARD) then self:SetVelocity(self:GetUp() * 200 + self:GetForward() * 350)
-                elseif ply:KeyDown(IN_BACK) then self:SetVelocity(self:GetUp() * 200 + self:GetForward() * -350)
-                elseif ply:KeyDown(IN_MOVELEFT) then self:SetVelocity(self:GetUp() * 200 + self:GetRight() * -350)
-                elseif ply:KeyDown(IN_MOVERIGHT) then self:SetVelocity(self:GetUp() * 200 + self:GetRight() * 350) end*/
-                self:PlaySoundSystem("Speech", self.SoundTbl_Jump)
-                self.ZPS_NextJumpT = curTime + 0.8
+    if controlled then
+        local ply = self.VJ_Controller:GetPlayer()
+        if GetConVar("VJ_ZPS_Jump"):GetInt() == 1 then
+            if ply:KeyDown(IN_JUMP) && self:GetNavType() != NAV_JUMP then
+                if self:OnGround() && curTime > self.ZPS_NextJumpT then
+                    local maxDist = 220
+                    local maxDepth = 20
+                    local targetPos = self:GetPos() + Vector(math_rand(-maxDist, maxDist), math_rand(-maxDist, maxDist), maxDepth)
+                    self:Jump(targetPos)
+                    self:PlaySoundSystem("Speech", self.SoundTbl_Jump)
+                    self.ZPS_NextJumpT = curTime + 0.8
+                end
             end
         end
     end
-    local curAct = self:GetSequenceActivity(self:GetIdealSequence())
     if GetConVar("VJ_ZPS_Jump"):GetInt() == 1 && VJ_CVAR_AI_ENABLED then
+        local curAct = self:GetSequenceActivity(self:GetIdealSequence())
         local eneData = self.EnemyData
         if IsValid(eneData.Target) && !self.ZPS_Crouching && !self.IsGuard && curAct != ACT_OPEN_DOOR && !IsValid(self.ZPS_DoorEnt) then
-            if math_random(1,100) <= 3 && eneData.DistanceNearest < 150 && !IsValid(ply) && eneData.Visible then
+            if math_random(1,100) <= 3 && eneData.DistanceNearest < 150 && !controlled && eneData.Visible then
                 self:AvoidThreat()
             end
         end
@@ -364,8 +362,7 @@ function ENT:OnThinkActive()
     end
     local curTime = CurTime()
     local controlled = self.VJ_Controlled
-    local ply = self.VJ_Controller:GetPlayer()
-    if IsValid(self.EnemyData.Target) && !self.ZPS_Berserk && !self.ZPS_Crouching && curTime > self.ZPS_NextBerserkT && ((!controlled) or (controlled && ply:KeyDown(IN_SPEED))) then
+    if IsValid(self.EnemyData.Target) && !self.ZPS_Berserk && !self.ZPS_Crouching && curTime > self.ZPS_NextBerserkT && ((!controlled) or (controlled && self.VJ_Controller:GetPlayer():KeyDown(IN_SPEED))) then
         self.ZPS_Berserk = true
         self:PlaySoundSystem("Speech", self.SoundTbl_Berserk)
         timer.Simple(8, function()
@@ -377,7 +374,7 @@ function ENT:OnThinkActive()
         end)
     end
     if GetConVar("VJ_ZPS_BreakDoors"):GetInt() == 0 or self.Dead then self.ZPS_DoorEnt = NULL return end
-    if !IsValid(self.ZPS_DoorEnt) && !self.ZPS_AttackingDoor && ((!controlled) or (controlled && ply:KeyDown(IN_RELOAD))) then
+    if !IsValid(self.ZPS_DoorEnt) && !self.ZPS_AttackingDoor && ((!controlled) or (controlled && self.VJ_Controller:GetPlayer():KeyDown(IN_RELOAD))) then
         for _, v in pairs(ents.FindInSphere(self:GetPos(), 35)) do
             local vClass = v:GetClass()
             if IsValid(v) && doorEnts[vClass] && v:Visible(self) then

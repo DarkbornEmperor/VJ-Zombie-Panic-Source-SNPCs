@@ -21,7 +21,8 @@ function ENT:Zombie_PreInit()
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:Zombie_Init()
-    if GetConVar("VJ_ZPS_SantaHat"):GetInt() == 1 then
+    local date = os.date("*t")
+    if date.month == 12 or GetConVar("VJ_ZPS_SantaHat"):GetInt() == 1 then
         local santaHat = ents.Create("prop_vj_animatable")
         santaHat:SetModel("models/darkborn/zps/festive/santahat.mdl")
         santaHat:SetLocalPos(self:GetPos())

@@ -440,7 +440,7 @@ if CLIENT then
             panel:CheckBox("Enable Zombies Breaking Doors?", "VJ_ZPS_BreakDoors")
             panel:CheckBox("Enable Zombies Alerting Each Other?", "VJ_ZPS_Alert")
             panel:CheckBox("Enable Hardcore Mode?", "VJ_ZPS_Hardcore")
-            panel:CheckBox("Enable Santa Hat For Carrier?", "VJ_ZPS_SantaHat")
+            panel:CheckBox("Enable Santa Hat For Carrier All The Time?", "VJ_ZPS_SantaHat")
             panel:NumSlider("Infection Chance", "VJ_ZPS_InfectionChance", 1, 100, 0)
             panel:ControlHelp("Chance to be infected once the victim's health is vulnerable to infection.")
             panel:ControlHelp("Ex: 1 = 100%, 100 = 1%.")

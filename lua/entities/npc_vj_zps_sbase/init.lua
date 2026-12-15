@@ -294,43 +294,30 @@ end
 function ENT:OnThink()
     local curTime = CurTime()
     local controlled = self.VJ_Controlled
-    local ply = self.VJ_Controller:GetPlayer()
-    if GetConVar("VJ_ZPS_Jump"):GetInt() == 1 then
-        if controlled && ply:KeyDown(IN_JUMP) && self:GetNavType() != NAV_JUMP then
-            if self:OnGround() && curTime > self.ZPS_NextJumpT then
-                local maxDist = 220
-                local maxDepth = 20
-                local targetPos = self:GetPos() + Vector(math_rand(-maxDist, maxDist), math_rand(-maxDist, maxDist), maxDepth)
-                self:Jump(targetPos)
-                /*if ply:KeyDown(IN_FORWARD) then self:SetVelocity(self:GetUp() * 200 + self:GetForward() * 350)
-                elseif ply:KeyDown(IN_BACK) then self:SetVelocity(self:GetUp() * 200 + self:GetForward() * -350)
-                elseif ply:KeyDown(IN_MOVELEFT) then self:SetVelocity(self:GetUp() * 200 + self:GetRight() * -350)
-                elseif ply:KeyDown(IN_MOVERIGHT) then self:SetVelocity(self:GetUp() * 200 + self:GetRight() * 350) end*/
-                self:PlaySoundSystem("Speech", self.SoundTbl_Jump)
-                self.ZPS_NextJumpT = curTime + 0.8
+    if controlled then
+        local ply = self.VJ_Controller:GetPlayer()
+        if GetConVar("VJ_ZPS_Jump"):GetInt() == 1 then
+            if ply:KeyDown(IN_JUMP) && self:GetNavType() != NAV_JUMP then
+                if self:OnGround() && curTime > self.ZPS_NextJumpT then
+                    local maxDist = 220
+                    local maxDepth = 20
+                    local targetPos = self:GetPos() + Vector(math_rand(-maxDist, maxDist), math_rand(-maxDist, maxDist), maxDepth)
+                    self:Jump(targetPos)
+                    self:PlaySoundSystem("Speech", self.SoundTbl_Jump)
+                    self.ZPS_NextJumpT = curTime + 0.8
+                end
             end
         end
-    end
-    /*if !IsValid(self:GetActiveWeapon()) or self.Weapon_Disabled then
-        self.SoundTbl_Alert = self.SoundTbl_CallForHelp
-        self.SoundTbl_CombatIdle = self.SoundTbl_CallForHelp
-    end*/
-    if IsValid(ply) then
         if ply:KeyDown(IN_WALK) && !self:IsBusy() && curTime > self.ZPS_NextWepSwitchT && GetConVar("VJ_ZPS_WeaponSwitch"):GetInt() == 1 && self.WeaponInventory_MeleeList then
             //self:PlayAnim("vjges_throw_arms", true, false, false)
             self:DoChangeWeapon(VJ.PICK(VJ_ZPS_WEAPONS), true)
             self.ZPS_NextWepSwitchT = curTime + 1
         end
-        /*if ply:KeyDown(IN_DUCK) && !self.ZPS_Crouching then
-            self.ZPS_Crouching = true
-        elseif !ply:KeyDown(IN_DUCK) && self.ZPS_Crouching then
-            self.ZPS_Crouching = false
-        end*/
     end
     if GetConVar("VJ_ZPS_Jump"):GetInt() == 1 && VJ_CVAR_AI_ENABLED && !self.ZPS_Panic then
         local eneData = self.EnemyData
         if IsValid(eneData.Target) && !self.IsGuard then
-            if math_random(1,100) <= 3 && !IsValid(ply) && eneData.Visible && self.WeaponAttackState == VJ.WEP_ATTACK_STATE_FIRE then
+            if math_random(1,100) <= 3 && !controlled && eneData.Visible && self.WeaponAttackState == VJ.WEP_ATTACK_STATE_FIRE then
                 self:AvoidThreat()
             end
         end
