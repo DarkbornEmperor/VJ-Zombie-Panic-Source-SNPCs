@@ -45,7 +45,7 @@ ENT.DropDeathLoot = false
 ENT.KilledEnemySoundLast = false
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 2,
     ThirdP_Offset = Vector(40, 25, -50),
@@ -66,7 +66,7 @@ ENT.ZPS_NextJumpT = 0
 ENT.ZPS_NextPanicT = 0
 ENT.ZPS_NextSelfHealT = 0
 ENT.ZPS_NextCoughT = 0
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "common/null.wav"
 

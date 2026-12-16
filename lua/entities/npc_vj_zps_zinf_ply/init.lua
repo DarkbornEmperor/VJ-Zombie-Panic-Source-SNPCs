@@ -6,7 +6,7 @@ include("shared.lua")
     No parts of this code or any of its contents may be reproduced, copied, modified or adapted,
     without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
 -----------------------------------------------*/
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 2,
     ThirdP_Offset = Vector(30, 25, -50),

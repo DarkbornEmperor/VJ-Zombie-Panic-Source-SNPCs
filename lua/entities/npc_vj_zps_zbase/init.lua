@@ -31,7 +31,7 @@ ENT.HasExtraMeleeAttackSounds = true
 ENT.DamageResponse = "OnlySearch"
 ENT.DisableFootStepSoundTimer = true
 ENT.MainSoundPitch = 100
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 2,
     ThirdP_Offset = Vector(40, 25, -50),
@@ -48,7 +48,7 @@ ENT.ZPS_BerserkSpeed = 1.2
 ENT.ZPS_NextBerserkT = 0
 ENT.ZPS_NextJumpT = 0
 ENT.ZPS_NextMeleeAnimT = 0
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "common/null.wav"
 
