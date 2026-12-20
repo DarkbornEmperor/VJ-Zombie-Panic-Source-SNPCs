@@ -895,11 +895,11 @@ if SERVER then
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:VJ_ZPS_CreateBoneMerge(zombie, oldModel, oldSkin, oldColor, oldMaterial, oldPlayerColor, bgEnt, subMat)
-    local creator = NULL
+    /*local creator = NULL
     if zombie:IsNPC() then
         creator = IsValid(zombie:GetCreator()) && zombie:GetCreator()
         zombie:SetCollisionBounds(zombie:GetCollisionBounds())
-    end
+    end*/
     local body = ents.Create("vj_zps_infection")
     body:SetModel(oldModel)
     body:SetPos(zombie:GetPos())
