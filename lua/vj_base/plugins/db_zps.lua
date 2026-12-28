@@ -1,5 +1,5 @@
 /*-----------------------------------------------
-    *** Copyright (c) 2012-2026 by DrVrej, All rights reserved. ***
+    *** Copyright (c) 2012-2027 by DrVrej, All rights reserved. ***
     No parts of this code or any of its contents may be reproduced, copied, modified or adapted,
     without the prior written consent of the author, unless otherwise indicated for stand-alone materials.
 -----------------------------------------------*/
@@ -554,6 +554,7 @@ if SERVER then
     function VJ_ZPS_CheckDmgType(dmgType)
         return bit_band(dmgType, DMG_NEVERGIB) == 0 && bit_band(dmgType, dmgCheck) != 0 && (bit_band(dmgType, DMG_ALWAYSGIB) == 0 || bit_band(dmgType, DMG_BULLET) == 0)
     end
+
     hook.Add("PlayerSpawn", "VJ_ZPS_InfectionCheck", function(ply)
         timer.Remove(ply:EntIndex() .. "VJ_ZPS_Immunity")
         timer.Remove(ply:EntIndex() .. "VJ_ZPS_Regen_Player")
@@ -563,6 +564,14 @@ if SERVER then
             ply.ZPS_ImmuneInfection = false
         end
     end)
+
+    hook.Add("CreateEntityRagdoll", "VJ_OSZ_BonemergeTransfer", function(owner, ragdoll)
+        if !string_find(owner:GetClass(), "npc_vj_zps_z") or !IsValid(owner.Bonemerge) then return end
+        local bonemerge = owner.Bonemerge
+        ragdoll:SetNoDraw(true)
+        ragdoll:VJ_OSZ_CreateBoneMerge(ragdoll, bonemerge:GetModel(), bonemerge:GetSkin(), bonemerge:GetColor(), bonemerge:GetMaterial(), bonemerge:GetPlayerColor(), bonemerge, bonemerge)
+    end)
+
     hook.Add("EntityTakeDamage", "VJ_ZPS_VictimInfection", function(victim, dmginfo)
         if GetConVar("VJ_ZPS_Infection"):GetInt() == 0 or !dmginfo:GetAttacker().VJ_ZPS_Zombie then return end
         local curTime = CurTime()
