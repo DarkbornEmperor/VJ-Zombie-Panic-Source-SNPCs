@@ -565,13 +565,6 @@ if SERVER then
         end
     end)
 
-    hook.Add("CreateEntityRagdoll", "VJ_ZPS_BonemergeTransfer", function(owner, ragdoll)
-        if !string_find(owner:GetClass(), "npc_vj_zps_z") or IsValid(owner.Corpse) then return end
-        local bonemerge = owner.Bonemerge
-        ragdoll:SetNoDraw(true)
-        ragdoll:VJ_ZPS_CreateBoneMerge(ragdoll, bonemerge:GetModel(), bonemerge:GetSkin(), bonemerge:GetColor(), bonemerge:GetMaterial(), bonemerge:GetPlayerColor(), bonemerge, bonemerge)
-    end)
-
     hook.Add("EntityTakeDamage", "VJ_ZPS_VictimInfection", function(victim, dmginfo)
         if GetConVar("VJ_ZPS_Infection"):GetInt() == 0 or !dmginfo:GetAttacker().VJ_ZPS_Zombie then return end
         local curTime = CurTime()

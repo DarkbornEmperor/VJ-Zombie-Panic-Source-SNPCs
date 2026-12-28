@@ -565,6 +565,16 @@ function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
         end
     end
 end
+
+hook.Add("CreateEntityRagdoll", "VJ_ZPS_BonemergeTransfer", function(owner, ragdoll)
+    if !owner.VJ_ZPS_Zombie then return end
+    if IsValid(owner.Corpse) then return end
+    bonemerge = owner.Bonemerge
+    if IsValid(bonemerge) then
+        ragdoll:SetNoDraw(true)
+        ragdoll:VJ_ZPS_CreateBoneMerge(ragdoll, bonemerge:GetModel(), bonemerge:GetSkin(), bonemerge:GetColor(), bonemerge:GetMaterial(), bonemerge:GetPlayerColor(), bonemerge, bonemerge)
+    end
+end)
 ---------------------------------------------------------------------------------------------------------------------------------------------
 function ENT:CustomOnRemove()
     -- If no corpse spawned, make sure to remove the hat
