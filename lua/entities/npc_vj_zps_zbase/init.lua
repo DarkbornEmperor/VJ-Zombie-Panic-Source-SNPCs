@@ -496,6 +496,13 @@ function ENT:OnCreateDeathCorpse(dmginfo, hitgroup, corpse)
         corpse:SetNoDraw(true)
         corpse:VJ_ZPS_CreateBoneMerge(corpse, bonemerge:GetModel(), bonemerge:GetSkin(), bonemerge:GetColor(), bonemerge:GetMaterial(), bonemerge:GetPlayerColor(), bonemerge, bonemerge)
     end
+    local objCount = corpse:GetPhysicsObjectCount()
+    for i = 0, objCount - 1 do
+        local phys = corpse:GetPhysicsObjectNum(i)
+        if IsValid(phys) then
+            phys:SetMaterial("zombieflesh")
+        end
+    end
     if GetConVar("VJ_ZPS_HeadGib"):GetInt() == 0 or GetConVar("VJ_ZPS_OldModels"):GetInt() == 1 or !self.CanGib then return end
     if dmginfo:GetDamageForce():Length() < 800 then return end
     local att = self:GetAttachment(self:LookupAttachment("forward"))
